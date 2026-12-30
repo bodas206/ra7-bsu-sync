@@ -5,23 +5,26 @@ on:
     types: [sync-course]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Checkout runner
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Install deps
         run: pip install --disable-pip-version-check requests
+
       - name: Pull new files
         env:
           GH_TOKEN: ${{ secrets.DATA_TOKEN }}
